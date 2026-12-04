@@ -3,1118 +3,252 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تسيير الجمعية</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,Tahoma,sans-serif}
-body{margin:0;background:#f4f6fb;color:#222}
-button{border:0;cursor:pointer}
-.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2)}
-.login-box{width:90%;max-width:420px;background:#fff;padding:35px;border-radius:20px;box-shadow:0 15px 40px #0003;text-align:center}
-.login-box h1{margin-bottom:25px}
-.login-box input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-bottom:15px;font-size:16px}
-.login-btn{width:100%;padding:14px;background:#667eea;color:#fff;border-radius:10px;font-size:17px}
-.error{color:#d00;margin-top:12px}
-.app{display:none}
-header{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:20px;box-shadow:0 3px 10px #0002}
-.header-content{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
-header h1{margin:0}
-.header-buttons{display:flex;gap:8px;flex-wrap:wrap}
-.header-buttons button{padding:10px 15px;border-radius:8px;color:#fff;background:#ffffff25}
-.container{max-width:1400px;margin:25px auto;padding:0 15px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tab{padding:12px 18px;border-radius:10px;background:#fff;color:#555;box-shadow:0 2px 7px #0001}
-.tab.active{background:#667eea;color:#fff}
-.section{display:none}
-.section.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:25px}
-.card{background:#fff;border-radius:15px;padding:20px;box-shadow:0 3px 10px #0001}
-.card h3{margin-top:0;color:#666}
-.number{font-size:30px;font-weight:bold;color:#667eea}
-.form-box{background:#fff;padding:20px;border-radius:15px;box-shadow:0 3px 10px #0001;margin-bottom:20px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px;background:#fff}
-.primary{background:#667eea;color:#fff;padding:11px 18px;border-radius:8px}
-.success{background:#16a085;color:#fff;padding:8px 12px;border-radius:7px}
-.danger{background:#e74c3c;color:#fff;padding:8px 12px;border-radius:7px}
-.warning{background:#f39c12;color:#fff;padding:8px 12px;border-radius:7px}
-.secondary{background:#777;color:#fff;padding:8px 12px;border-radius:7px}
-.table-box{background:#fff;padding:15px;border-radius:15px;box-shadow:0 3px 10px #0001;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{padding:12px 8px;border-bottom:1px solid #eee;text-align:center}
-th{background:#f1f3f9}
-.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:13px}
-.paid{background:#d5f5e3;color:#117a65}
-.unpaid{background:#fadbd8;color:#922b21}
-.actions{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
-.search{max-width:350px;margin-bottom:15px}
-.empty{padding:25px;color:#777}
-.small{font-size:13px;color:#777}
-.modal{display:none;position:fixed;inset:0;background:#0007;align-items:center;justify-content:center;z-index:1000}
-.modal-box{width:90%;max-width:450px;background:#fff;padding:25px;border-radius:15px}
-.modal-buttons{display:flex;gap:10px;margin-top:15px}
-.modal-buttons button{flex:1}
-.firebase-status{font-size:13px;margin-top:8px}
-@media(max-width:600px){
-.header-content{flex-direction:column;align-items:stretch}
-header h1{text-align:center}
-.header-buttons{justify-content:center}
-.tab{flex:1;min-width:120px}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f0e9;color:#392d25}
+header{background:#6b4935;color:white;padding:20px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:14px;box-shadow:0 3px 12px #0001}
+input,button{padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;margin:5px 0}
+input{width:100%}
+button{background:#805b43;color:white;border:0;cursor:pointer}
+button:hover{background:#63432f}
+.hidden{display:none}
+#firebaseStatus{position:fixed;top:10px;left:10px;padding:9px 13px;border-radius:20px;background:#b91c1c;color:white;z-index:10;font-size:13px}
+.item{padding:10px;background:#f7f2ed;margin:8px 0;border-radius:8px}
 </style>
 </head>
 <body>
 
-<div class="login-page" id="loginPage">
- <div class="login-box">
-  <h1>🏫 تسيير الجمعية</h1>
-  <p>الدخول إلى لوحة التسيير</p>
-  <input type="password" id="loginPassword" placeholder="كلمة السر" autocomplete="current-password">
-  <button class="login-btn" id="loginBtn">دخول</button>
-  <div class="error" id="loginError"></div>
-  <div class="firebase-status" id="firebaseStatus">🔄 جاري الاتصال...</div>
- </div>
-</div>
-
-<div class="app" id="app">
+<div id="firebaseStatus">● Firebase غير متصل</div>
 <header>
- <div class="header-content">
-  <h1>🏫 تسيير الجمعية</h1>
-  <div class="header-buttons">
-   <button id="changePasswordBtn">🔐 تغيير كلمة السر</button>
-   <button id="logoutBtn">🚪 خروج</button>
-  </div>
- </div>
+<h1>📚 تسيير الجمعية</h1>
+<p>نظام إدارة الجمعية</p>
 </header>
 
-<div class="container">
-<div class="tabs">
- <button class="tab active" data-section="dashboard">📊 الرئيسية</button>
- <button class="tab" data-section="students">👨‍🎓 الطلاب</button>
- <button class="tab" data-section="teachers">👨‍🏫 الأساتذة</button>
- <button class="tab" data-section="subjects">📚 المواد</button>
- <button class="tab" data-section="studentAbsences">❌ غياب الطلاب</button>
- <button class="tab" data-section="teacherAbsences">❌ غياب الأساتذة</button>
- <button class="tab" data-section="payments">💰 الدفع</button>
+<main>
+<section id="loginSection" class="card">
+<h2>🔐 تسجيل الدخول</h2>
+<input id="loginPassword" type="password" placeholder="كلمة المرور">
+<button id="loginBtn">دخول</button>
+<p id="loginMessage"></p>
+</section>
+
+<section id="appSection" class="hidden">
+<div class="card">
+<h2>مرحباً بك في تسيير الجمعية</h2>
+<p id="syncMessage">جاري تحميل البيانات...</p>
 </div>
 
-<section class="section active" id="dashboard">
- <div class="cards">
-  <div class="card"><h3>عدد الطلاب</h3><div class="number" id="dashStudents">0</div></div>
-  <div class="card"><h3>عدد الأساتذة</h3><div class="number" id="dashTeachers">0</div></div>
-  <div class="card"><h3>عدد المواد</h3><div class="number" id="dashSubjects">0</div></div>
-  <div class="card"><h3>غياب الطلاب</h3><div class="number" id="dashStudentAbsences">0</div></div>
-  <div class="card"><h3>غياب الأساتذة</h3><div class="number" id="dashTeacherAbsences">0</div></div>
- </div>
- <div class="form-box">
-  <h2>📅 ملخص هذا الشهر</h2>
-  <p id="monthSummary"></p>
- </div>
-</section>
-
-<section class="section" id="students">
- <div class="form-box">
-  <h2>➕ إضافة طالب</h2>
-  <div class="form-grid">
-   <input id="studentName" placeholder="اسم الطالب">
-   <input id="studentPhone" placeholder="رقم الهاتف">
-   <select id="studentSubject"><option value="">اختر المادة</option></select>
-   <input type="number" id="studentDebt" placeholder="الدين" min="0" step="0.01">
-  </div>
-  <br><button class="primary" id="addStudentBtn">إضافة الطالب</button>
- </div>
- <div class="form-box">
-  <h2>👨‍🎓 قائمة الطلاب</h2>
-  <input class="search" id="studentSearch" placeholder="🔎 ابحث عن طالب...">
-  <div class="table-box">
-   <table>
-    <thead><tr><th>الطالب</th><th>الهاتف</th><th>المادة</th><th>السعر الشهري</th><th>الغياب</th><th>الدين</th><th>دفع هذا الشهر</th><th>الإجراءات</th></tr></thead>
-    <tbody id="studentsTable"></tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="section" id="teachers">
- <div class="form-box">
-  <h2>➕ إضافة أستاذ</h2>
-  <div class="form-grid">
-   <input id="teacherName" placeholder="اسم الأستاذ">
-   <input id="teacherPhone" placeholder="رقم الهاتف">
-   <input id="teacherSpecialty" placeholder="التخصص">
-  </div>
-  <br><button class="primary" id="addTeacherBtn">إضافة الأستاذ</button>
- </div>
- <div class="form-box">
-  <h2>👨‍🏫 قائمة الأساتذة</h2>
-  <input class="search" id="teacherSearch" placeholder="🔎 ابحث عن أستاذ...">
-  <div class="table-box">
-   <table>
-    <thead><tr><th>الأستاذ</th><th>الهاتف</th><th>التخصص</th><th>الإجراءات</th></tr></thead>
-    <tbody id="teachersTable"></tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="section" id="subjects">
- <div class="form-box">
-  <h2>➕ إضافة مادة</h2>
-  <div class="form-grid">
-   <input id="subjectName" placeholder="اسم المادة">
-   <input type="number" id="subjectPrice" placeholder="السعر الشهري" min="0">
-  </div>
-  <br><button class="primary" id="addSubjectBtn">إضافة المادة</button>
- </div>
- <div class="form-box">
-  <h2>📚 قائمة المواد</h2>
-  <div class="table-box">
-   <table>
-    <thead><tr><th>المادة</th><th>السعر الشهري</th><th>الإجراءات</th></tr></thead>
-    <tbody id="subjectsTable"></tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="section" id="studentAbsences">
- <div class="form-box">
-  <h2>➕ تسجيل غياب طالب</h2>
-  <div class="form-grid">
-   <select id="absenceStudent"><option value="">اختر الطالب</option></select>
-   <input type="date" id="studentAbsenceDate">
-   <input id="studentAbsenceReason" placeholder="سبب الغياب">
-  </div>
-  <br><button class="primary" id="addStudentAbsenceBtn">تسجيل الغياب</button>
- </div>
- <div class="form-box">
-  <h2>❌ غيابات الطلاب</h2>
-  <div class="table-box">
-   <table>
-    <thead><tr><th>الطالب</th><th>التاريخ</th><th>السبب</th><th>الإجراءات</th></tr></thead>
-    <tbody id="studentAbsencesTable"></tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="section" id="teacherAbsences">
- <div class="form-box">
-  <h2>➕ تسجيل غياب أستاذ</h2>
-  <div class="form-grid">
-   <select id="absenceTeacher"><option value="">اختر الأستاذ</option></select>
-   <input type="date" id="teacherAbsenceDate">
-   <input id="teacherAbsenceReason" placeholder="سبب الغياب">
-  </div>
-  <br><button class="primary" id="addTeacherAbsenceBtn">تسجيل الغياب</button>
- </div>
- <div class="form-box">
-  <h2>❌ غيابات الأساتذة</h2>
-  <div class="table-box">
-   <table>
-    <thead><tr><th>الأستاذ</th><th>التاريخ</th><th>السبب</th><th>الإجراءات</th></tr></thead>
-    <tbody id="teacherAbsencesTable"></tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="section" id="payments">
- <div class="form-box">
-  <h2>💰 تسجيل الدفع</h2>
-  <div class="form-grid">
-   <select id="paymentStudent"><option value="">اختر الطالب</option></select>
-   <input type="month" id="paymentMonth">
-   <input type="number" id="paymentAmount" placeholder="المبلغ" min="0" step="0.01">
-  </div>
-  <br>
-  <button class="success" id="markPaidBtn">✅ مدفوع</button>
-  <button class="danger" id="markUnpaidBtn">❌ غير مدفوع</button>
- </div>
- <div class="form-box">
-  <h2>💰 قائمة الدفع</h2>
-  <div class="form-grid">
-   <input type="month" id="paymentFilterMonth">
-   <input class="search" id="paymentSearch" placeholder="🔎 ابحث عن طالب...">
-  </div>
-  <div class="table-box">
-   <table>
-    <thead><tr><th>الطالب</th><th>المادة</th><th>السعر</th><th>المبلغ</th><th>الحالة</th><th>الدين</th><th>الإجراءات</th></tr></thead>
-    <tbody id="paymentsTable"></tbody>
-   </table>
-  </div>
- </div>
-</section>
-</div>
+<div class="card">
+<h3>👨‍🎓 الطلاب</h3>
+<input id="studentName" placeholder="اسم الطالب">
+<button id="addStudentBtn">إضافة طالب</button>
+<div id="studentsList"></div>
 </div>
 
-<div class="modal" id="passwordModal">
- <div class="modal-box">
-  <h2>🔐 تغيير كلمة السر</h2>
-  <input type="password" id="newPassword" placeholder="كلمة السر الجديدة">
-  <div class="modal-buttons">
-   <button class="secondary" id="cancelPasswordBtn">إلغاء</button>
-   <button class="primary" id="savePasswordBtn">حفظ</button>
-  </div>
- </div>
+<div class="card">
+<h3>👨‍🏫 الأساتذة</h3>
+<input id="teacherName" placeholder="اسم الأستاذ">
+<button id="addTeacherBtn">إضافة أستاذ</button>
+<div id="teachersList"></div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div class="card">
+<h3>🔐 تغيير كلمة السر</h3>
+<input id="newPassword" type="password" placeholder="كلمة السر الجديدة">
+<button id="changePasswordBtn">حفظ كلمة السر</button>
+<p id="passwordMessage"></p>
+</div>
 
-<script>
-// ==================== إعداد Firebase ====================
-// استعملي نفس إعدادات Firebase الموجودة في كودك القديم.
+<button id="logoutBtn">تسجيل الخروج</button>
+</section>
+</main>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {getAuth, signInAnonymously}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {getFirestore, doc, getDoc, setDoc}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+/* ضعي إعدادات Firebase الحقيقية هنا */
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
-  authDomain: "doros-association.firebaseapp.com",
-  projectId: "doros-association",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
   storageBucket: "YOUR_STORAGE_BUCKET",
   messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
   appId: "YOUR_APP_ID"
 };
 
-let db = null;
-let auth = null;
-let cloudRef = null;
-let cloudReady = false;
+const statusBox = document.getElementById("firebaseStatus");
+const loginSection = document.getElementById("loginSection");
+const appSection = document.getElementById("appSection");
+const loginMessage = document.getElementById("loginMessage");
+const syncMessage = document.getElementById("syncMessage");
 
+let db;
+let cloudRef;
 let data = {
   password: "2005",
-  passwordResetDone: false,
   students: [],
-  teachers: [],
-  subjects: [],
-  studentAbsences: [],
-  teacherAbsences: [],
-  payments: []
+  teachers: []
 };
+let cloudReady = false;
 
-function loadLocalData() {
-  try {
-    const saved = localStorage.getItem("associationData");
-    if (saved) data = { ...data, ...JSON.parse(saved) };
-  } catch (e) {
-    console.error("تعذر تحميل البيانات المحلية:", e);
-  }
+function setStatus(message, color) {
+  statusBox.textContent = message;
+  statusBox.style.background = color;
 }
 
-function saveLocal() {
-  localStorage.setItem("associationData", JSON.stringify(data));
-}
+function render() {
+  document.getElementById("studentsList").innerHTML =
+    data.students.map((name, i) =>
+      `<div class="item">${i+1}. ${escapeHTML(name)}</div>`
+    ).join("");
 
-function notify(message) {
-  alert(message);
-}
-
-function uid() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2, 8);
-}
-
-function today() {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function currentMonth() {
-  return new Date().toISOString().slice(0, 7);
+  document.getElementById("teachersList").innerHTML =
+    data.teachers.map((name, i) =>
+      `<div class="item">${i+1}. ${escapeHTML(name)}</div>`
+    ).join("");
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+  const div = document.createElement("div");
+  div.textContent = String(value);
+  return div.innerHTML;
 }
 
-function saveData() {
-  saveLocal();
-
-  if (cloudReady && cloudRef) {
-    cloudRef.set(data)
-      .catch(error => {
-        console.error("تعذر حفظ البيانات في Firebase:", error);
-        document.getElementById("firebaseStatus").textContent =
-          "⚠️ تعذر مزامنة البيانات";
-      });
+async function saveData() {
+  if (!cloudReady || !cloudRef) {
+    syncMessage.textContent = "تعذر الحفظ: Firebase غير متصل";
+    return false;
   }
-}
 
-function startFirebase() {
   try {
-    firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-    db = firebase.firestore();
-
-    auth.signInAnonymously().then(() => {
-      cloudRef = db.collection("association").doc("main");
-
-      cloudRef.get().then(async snap => {
-        if (snap.exists) {
-          const cloud = snap.data() || {};
-          data = { ...data, ...cloud };
-
-          // إعادة ضبط كلمة السر إلى 2005 مرة واحدة فقط.
-          // بعدها يمكن تغييرها من داخل الموقع.
-          if (!cloud.passwordResetDone) {
-            data.password = "2005";
-            data.passwordResetDone = true;
-            await cloudRef.set(data);
-          }
-
-          saveLocal();
-        } else {
-          data.password = "2005";
-          data.passwordResetDone = true;
-          await cloudRef.set(data);
-        }
-
-        cloudReady = true;
-
-        document.getElementById("firebaseStatus").textContent =
-          "✅ الاتصال بقاعدة البيانات ناجح";
-
-        renderAll();
-      }).catch(error => {
-        console.error(error);
-        document.getElementById("firebaseStatus").textContent =
-          "⚠️ تعذر تحميل البيانات من Firebase";
-      });
-    }).catch(error => {
-      console.error(error);
-      document.getElementById("firebaseStatus").textContent =
-        "⚠️ تعذر الاتصال بـ Firebase";
-    });
+    await setDoc(cloudRef, data, { merge: true });
+    syncMessage.textContent = "تم حفظ البيانات في Firebase ✓";
+    return true;
   } catch (error) {
     console.error(error);
-    document.getElementById("firebaseStatus").textContent =
-      "⚠️ تحققي من إعدادات Firebase";
+    syncMessage.textContent = "فشل حفظ البيانات: " + error.message;
+    return false;
   }
 }
 
-// ==================== تسجيل الدخول ====================
+async function startFirebase() {
+  try {
+    if (Object.values(firebaseConfig).some(v =>
+      !v || v.startsWith("YOUR_")
+    )) {
+      throw new Error("يجب إدخال إعدادات Firebase الحقيقية");
+    }
 
-document.getElementById("loginBtn").addEventListener("click", login);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    db = getFirestore(app);
 
-document.getElementById("loginPassword").addEventListener("keydown", e => {
-  if (e.key === "Enter") login();
-});
+    await signInAnonymously(auth);
 
-function login() {
+    cloudRef = doc(db, "association", "main");
+    const snapshot = await getDoc(cloudRef);
+
+    if (snapshot.exists()) {
+      const cloudData = snapshot.data();
+      data = {
+        ...data,
+        ...cloudData,
+        students: Array.isArray(cloudData.students) ? cloudData.students : [],
+        teachers: Array.isArray(cloudData.teachers) ? cloudData.teachers : []
+      };
+    } else {
+      await setDoc(cloudRef, data);
+    }
+
+    cloudReady = true;
+    setStatus("● Firebase متصل بنجاح", "#15803d");
+    syncMessage.textContent = "تم الاتصال وتحميل البيانات ✓";
+    render();
+
+  } catch (error) {
+    cloudReady = false;
+    setStatus("● فشل اتصال Firebase", "#b91c1c");
+    syncMessage.textContent = "خطأ: " + error.message;
+    console.error(error);
+  }
+}
+
+document.getElementById("loginBtn").addEventListener("click", () => {
   const entered = document.getElementById("loginPassword").value;
-  const error = document.getElementById("loginError");
+
+  if (!cloudReady) {
+    loginMessage.textContent = "استني حتى يتصل Firebase أولاً";
+    return;
+  }
 
   if (entered === String(data.password || "2005")) {
-    document.getElementById("loginPage").style.display = "none";
-    document.getElementById("app").style.display = "block";
-    error.textContent = "";
-    renderAll();
+    loginSection.classList.add("hidden");
+    appSection.classList.remove("hidden");
+    render();
   } else {
-    error.textContent = "كلمة السر غير صحيحة";
+    loginMessage.textContent = "كلمة المرور خاطئة";
   }
-}
+});
+
+document.getElementById("addStudentBtn").addEventListener("click", async () => {
+  const name = document.getElementById("studentName").value.trim();
+  if (!name) return;
+  data.students.push(name);
+  render();
+  if (await saveData()) document.getElementById("studentName").value = "";
+});
+
+document.getElementById("addTeacherBtn").addEventListener("click", async () => {
+  const name = document.getElementById("teacherName").value.trim();
+  if (!name) return;
+  data.teachers.push(name);
+  render();
+  if (await saveData()) document.getElementById("teacherName").value = "";
+});
+
+document.getElementById("changePasswordBtn").addEventListener("click", async () => {
+  const password = document.getElementById("newPassword").value;
+
+  if (password.length < 4) {
+    document.getElementById("passwordMessage").textContent =
+      "كلمة السر يجب أن تكون 4 أحرف على الأقل";
+    return;
+  }
+
+  const oldPassword = data.password;
+  data.password = password;
+
+  const saved = await saveData();
+
+  if (saved) {
+    document.getElementById("passwordMessage").textContent =
+      "تم تغيير كلمة السر بنجاح ✓";
+    document.getElementById("newPassword").value = "";
+  } else {
+    data.password = oldPassword;
+    document.getElementById("passwordMessage").textContent =
+      "لم يتم تغيير كلمة السر لأن الحفظ فشل";
+  }
+});
 
 document.getElementById("logoutBtn").addEventListener("click", () => {
-  document.getElementById("app").style.display = "none";
-  document.getElementById("loginPage").style.display = "flex";
+  appSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
   document.getElementById("loginPassword").value = "";
 });
 
-// ==================== التنقل بين الصفحات ====================
-
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t =>
-      t.classList.remove("active")
-    );
-
-    document.querySelectorAll(".section").forEach(s =>
-      s.classList.remove("active")
-    );
-
-    button.classList.add("active");
-
-    document.getElementById(button.dataset.section)
-      .classList.add("active");
-
-    renderAll();
-  });
-});
-
-// ==================== تغيير كلمة السر ====================
-
-document.getElementById("changePasswordBtn").addEventListener("click", () => {
-  document.getElementById("passwordModal").style.display = "flex";
-  document.getElementById("newPassword").value = "";
-});
-
-document.getElementById("cancelPasswordBtn").addEventListener("click", () => {
-  document.getElementById("passwordModal").style.display = "none";
-});
-
-document.getElementById("savePasswordBtn").addEventListener("click", () => {
-  const password = document.getElementById("newPassword").value.trim();
-
-  if (password.length < 4) {
-    notify("كلمة السر لازم تكون 4 أحرف أو أرقام على الأقل");
-    return;
-  }
-
-  data.password = password;
-  data.passwordResetDone = true;
-  saveData();
-
-  document.getElementById("passwordModal").style.display = "none";
-  notify("تم تغيير كلمة السر بنجاح");
-});
-
-// ==================== المواد ====================
-
-document.getElementById("addSubjectBtn").addEventListener("click", () => {
-  const name = document.getElementById("subjectName").value.trim();
-  const price = Number(document.getElementById("subjectPrice").value);
-
-  if (!name) {
-    notify("اكتبي اسم المادة");
-    return;
-  }
-
-  if (price < 0 || !Number.isFinite(price)) {
-    notify("السعر غير صحيح");
-    return;
-  }
-
-  data.subjects.push({
-    id: uid(),
-    name,
-    price
-  });
-
-  document.getElementById("subjectName").value = "";
-  document.getElementById("subjectPrice").value = "";
-
-  saveData();
-  renderAll();
-});
-
-function deleteSubject(id) {
-  if (!confirm("هل تريدين حذف هذه المادة؟")) return;
-
-  data.subjects = data.subjects.filter(s => s.id !== id);
-  saveData();
-  renderAll();
-}
-
-function renderSubjects() {
-  const tbody = document.getElementById("subjectsTable");
-
-  tbody.innerHTML = data.subjects.map(s => `
-    <tr>
-      <td>${escapeHTML(s.name)}</td>
-      <td>${Number(s.price || 0).toFixed(2)}</td>
-      <td>
-        <button class="danger" onclick="deleteSubject('${s.id}')">
-          حذف
-        </button>
-      </td>
-    </tr>
-  `).join("") || `
-    <tr><td colspan="3" class="empty">لا توجد مواد مسجلة</td></tr>
-  `;
-
-  const options = data.subjects.map(s => `
-    <option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>
-  `).join("");
-
-  ["studentSubject"].forEach(id => {
-    const select = document.getElementById(id);
-    const oldValue = select.value;
-
-    select.innerHTML = '<option value="">اختر المادة</option>' + options;
-
-    if (data.subjects.some(s => s.id === oldValue)) {
-      select.value = oldValue;
-    }
-  });
-}
-
-// ==================== الطلاب ====================
-
-document.getElementById("addStudentBtn").addEventListener("click", () => {
-  const name = document.getElementById("studentName").value.trim();
-  const phone = document.getElementById("studentPhone").value.trim();
-  const subjectId = document.getElementById("studentSubject").value;
-  const debt = Number(document.getElementById("studentDebt").value || 0);
-
-  if (!name) {
-    notify("اكتبي اسم الطالب");
-    return;
-  }
-
-  if (debt < 0 || !Number.isFinite(debt)) {
-    notify("قيمة الدين غير صحيحة");
-    return;
-  }
-
-  const subject = data.subjects.find(s => s.id === subjectId);
-
-  data.students.push({
-    id: uid(),
-    name,
-    phone,
-    subjectId: subjectId || "",
-    subjectName: subject ? subject.name : "",
-    price: subject ? Number(subject.price || 0) : 0,
-    debt,
-    createdAt: today()
-  });
-
-  document.getElementById("studentName").value = "";
-  document.getElementById("studentPhone").value = "";
-  document.getElementById("studentSubject").value = "";
-  document.getElementById("studentDebt").value = "";
-
-  saveData();
-  renderAll();
-});
-
-function deleteStudent(id) {
-  if (!confirm("هل تريدين حذف هذا الطالب؟")) return;
-
-  data.students = data.students.filter(s => s.id !== id);
-  saveData();
-  renderAll();
-}
-
-function editStudent(id) {
-  const student = data.students.find(s => s.id === id);
-  if (!student) return;
-
-  const name = prompt("اسم الطالب:", student.name);
-  if (name === null) return;
-
-  if (!name.trim()) {
-    notify("اسم الطالب لا يمكن أن يكون فارغًا");
-    return;
-  }
-
-  const phone = prompt("رقم الهاتف:", student.phone || "");
-  if (phone === null) return;
-
-  const debtText = prompt("الدين:", String(student.debt || 0));
-  if (debtText === null) return;
-
-  const debt = Number(debtText);
-  if (!Number.isFinite(debt) || debt < 0) {
-    notify("قيمة الدين غير صحيحة");
-    return;
-  }
-
-  student.name = name.trim();
-  student.phone = phone.trim();
-  student.debt = debt;
-
-  saveData();
-  renderAll();
-}
-
-function renderStudents() {
-  const tbody = document.getElementById("studentsTable");
-  const search = document.getElementById("studentSearch").value
-    .trim().toLowerCase();
-
-  const month = currentMonth();
-
-  const students = data.students.filter(s =>
-    String(s.name || "").toLowerCase().includes(search) ||
-    String(s.phone || "").toLowerCase().includes(search)
-  );
-
-  tbody.innerHTML = students.map(s => {
-    const subject = data.subjects.find(x => x.id === s.subjectId);
-    const subjectName = subject ? subject.name : (s.subjectName || "—");
-    const price = subject ? subject.price : (s.price || 0);
-
-    const absences = data.studentAbsences.filter(a =>
-      a.studentId === s.id
-    ).length;
-
-    const payment = data.payments.find(p =>
-      p.studentId === s.id && p.month === month && p.paid
-    );
-
-    return `
-      <tr>
-        <td>${escapeHTML(s.name)}</td>
-        <td>${escapeHTML(s.phone || "—")}</td>
-        <td>${escapeHTML(subjectName)}</td>
-        <td>${Number(price || 0).toFixed(2)}</td>
-        <td>${absences}</td>
-        <td>${Number(s.debt || 0).toFixed(2)}</td>
-        <td>
-          <span class="badge ${payment ? "paid" : "unpaid"}">
-            ${payment ? "مدفوع" : "غير مدفوع"}
-          </span>
-        </td>
-        <td>
-          <div class="actions">
-            <button class="warning" onclick="editStudent('${s.id}')">تعديل</button>
-            <button class="danger" onclick="deleteStudent('${s.id}')">حذف</button>
-          </div>
-        </td>
-      </tr>
-    `;
-  }).join("") || `
-    <tr><td colspan="8" class="empty">لا يوجد طلاب</td></tr>
-  `;
-
-  const options = data.students.map(s => `
-    <option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>
-  `).join("");
-
-  ["absenceStudent", "paymentStudent"].forEach(id => {
-    const select = document.getElementById(id);
-    const oldValue = select.value;
-
-    select.innerHTML = '<option value="">اختر الطالب</option>' + options;
-
-    if (data.students.some(s => s.id === oldValue)) {
-      select.value = oldValue;
-    }
-  });
-}
-
-document.getElementById("studentSearch").addEventListener("input", renderStudents);
-
-// ==================== الأساتذة ====================
-
-document.getElementById("addTeacherBtn").addEventListener("click", () => {
-  const name = document.getElementById("teacherName").value.trim();
-  const phone = document.getElementById("teacherPhone").value.trim();
-  const specialty = document.getElementById("teacherSpecialty").value.trim();
-
-  if (!name) {
-    notify("اكتبي اسم الأستاذ");
-    return;
-  }
-
-  data.teachers.push({
-    id: uid(),
-    name,
-    phone,
-    specialty
-  });
-
-  document.getElementById("teacherName").value = "";
-  document.getElementById("teacherPhone").value = "";
-  document.getElementById("teacherSpecialty").value = "";
-
-  saveData();
-  renderAll();
-});
-
-function deleteTeacher(id) {
-  if (!confirm("هل تريدين حذف هذا الأستاذ؟")) return;
-
-  data.teachers = data.teachers.filter(t => t.id !== id);
-  saveData();
-  renderAll();
-}
-
-function editTeacher(id) {
-  const teacher = data.teachers.find(t => t.id === id);
-  if (!teacher) return;
-
-  const name = prompt("اسم الأستاذ:", teacher.name);
-  if (name === null) return;
-
-  if (!name.trim()) {
-    notify("اسم الأستاذ لا يمكن أن يكون فارغًا");
-    return;
-  }
-
-  const phone = prompt("رقم الهاتف:", teacher.phone || "");
-  if (phone === null) return;
-
-  const specialty = prompt("التخصص:", teacher.specialty || "");
-  if (specialty === null) return;
-
-  teacher.name = name.trim();
-  teacher.phone = phone.trim();
-  teacher.specialty = specialty.trim();
-
-  saveData();
-  renderAll();
-}
-
-function renderTeachers() {
-  const tbody = document.getElementById("teachersTable");
-  const search = document.getElementById("teacherSearch").value
-    .trim().toLowerCase();
-
-  const teachers = data.teachers.filter(t =>
-    String(t.name || "").toLowerCase().includes(search) ||
-    String(t.phone || "").toLowerCase().includes(search)
-  );
-
-  tbody.innerHTML = teachers.map(t => `
-    <tr>
-      <td>${escapeHTML(t.name)}</td>
-      <td>${escapeHTML(t.phone || "—")}</td>
-      <td>${escapeHTML(t.specialty || "—")}</td>
-      <td>
-        <div class="actions">
-          <button class="warning" onclick="editTeacher('${t.id}')">تعديل</button>
-          <button class="danger" onclick="deleteTeacher('${t.id}')">حذف</button>
-        </div>
-      </td>
-    </tr>
-  `).join("") || `
-    <tr><td colspan="4" class="empty">لا يوجد أساتذة</td></tr>
-  `;
-
-  const options = data.teachers.map(t => `
-    <option value="${escapeHTML(t.id)}">${escapeHTML(t.name)}</option>
-  `).join("");
-
-  const select = document.getElementById("absenceTeacher");
-  const oldValue = select.value;
-
-  select.innerHTML = '<option value="">اختر الأستاذ</option>' + options;
-
-  if (data.teachers.some(t => t.id === oldValue)) {
-    select.value = oldValue;
-  }
-}
-
-document.getElementById("teacherSearch").addEventListener("input", renderTeachers);
-</script>
-
-<script>
-// ==================== غياب الطلاب ====================
-
-document.getElementById("addStudentAbsenceBtn").addEventListener("click", () => {
-  const studentId = document.getElementById("absenceStudent").value;
-  const date = document.getElementById("studentAbsenceDate").value;
-  const reason = document.getElementById("studentAbsenceReason").value.trim();
-
-  if (!studentId || !date) {
-    notify("اختاري الطالب وتاريخ الغياب");
-    return;
-  }
-
-  const student = data.students.find(s => s.id === studentId);
-
-  data.studentAbsences.push({
-    id: uid(),
-    studentId,
-    studentName: student ? student.name : "",
-    date,
-    reason
-  });
-
-  document.getElementById("studentAbsenceDate").value = "";
-  document.getElementById("studentAbsenceReason").value = "";
-
-  saveData();
-  renderAll();
-});
-
-function deleteStudentAbsence(id) {
-  if (!confirm("هل تريدين حذف هذا الغياب؟")) return;
-
-  data.studentAbsences = data.studentAbsences.filter(a => a.id !== id);
-  saveData();
-  renderAll();
-}
-
-function renderStudentAbsences() {
-  const tbody = document.getElementById("studentAbsencesTable");
-
-  tbody.innerHTML = data.studentAbsences
-    .slice()
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .map(a => {
-      const student = data.students.find(s => s.id === a.studentId);
-      const name = student ? student.name : (a.studentName || "طالب محذوف");
-
-      return `
-        <tr>
-          <td>${escapeHTML(name)}</td>
-          <td>${escapeHTML(a.date || "")}</td>
-          <td>${escapeHTML(a.reason || "—")}</td>
-          <td>
-            <button class="danger" onclick="deleteStudentAbsence('${a.id}')">
-              حذف
-            </button>
-          </td>
-        </tr>
-      `;
-    }).join("") || `
-      <tr><td colspan="4" class="empty">لا توجد غيابات مسجلة</td></tr>
-    `;
-}
-
-// ==================== غياب الأساتذة ====================
-
-document.getElementById("addTeacherAbsenceBtn").addEventListener("click", () => {
-  const teacherId = document.getElementById("absenceTeacher").value;
-  const date = document.getElementById("teacherAbsenceDate").value;
-  const reason = document.getElementById("teacherAbsenceReason").value.trim();
-
-  if (!teacherId || !date) {
-    notify("اختاري الأستاذ وتاريخ الغياب");
-    return;
-  }
-
-  const teacher = data.teachers.find(t => t.id === teacherId);
-
-  data.teacherAbsences.push({
-    id: uid(),
-    teacherId,
-    teacherName: teacher ? teacher.name : "",
-    date,
-    reason
-  });
-
-  document.getElementById("teacherAbsenceDate").value = "";
-  document.getElementById("teacherAbsenceReason").value = "";
-
-  saveData();
-  renderAll();
-});
-
-function deleteTeacherAbsence(id) {
-  if (!confirm("هل تريدين حذف هذا الغياب؟")) return;
-
-  data.teacherAbsences = data.teacherAbsences.filter(a => a.id !== id);
-  saveData();
-  renderAll();
-}
-
-function renderTeacherAbsences() {
-  const tbody = document.getElementById("teacherAbsencesTable");
-
-  tbody.innerHTML = data.teacherAbsences
-    .slice()
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .map(a => {
-      const teacher = data.teachers.find(t => t.id === a.teacherId);
-      const name = teacher ? teacher.name : (a.teacherName || "أستاذ محذوف");
-
-      return `
-        <tr>
-          <td>${escapeHTML(name)}</td>
-          <td>${escapeHTML(a.date || "")}</td>
-          <td>${escapeHTML(a.reason || "—")}</td>
-          <td>
-            <button class="danger" onclick="deleteTeacherAbsence('${a.id}')">
-              حذف
-            </button>
-          </td>
-        </tr>
-      `;
-    }).join("") || `
-      <tr><td colspan="4" class="empty">لا توجد غيابات مسجلة</td></tr>
-    `;
-}
-
-// ==================== الدفع ====================
-
-document.getElementById("paymentMonth").value = currentMonth();
-document.getElementById("paymentFilterMonth").value = currentMonth();
-
-function recordPayment(paid) {
-  const studentId = document.getElementById("paymentStudent").value;
-  const month = document.getElementById("paymentMonth").value;
-  const amountInput = document.getElementById("paymentAmount").value;
-
-  if (!studentId || !month) {
-    notify("اختاري الطالب والشهر");
-    return;
-  }
-
-  const student = data.students.find(s => s.id === studentId);
-
-  if (!student) {
-    notify("الطالب غير موجود");
-    return;
-  }
-
-  const subject = data.subjects.find(s => s.id === student.subjectId);
-  const defaultAmount = subject
-    ? Number(subject.price || 0)
-    : Number(student.price || 0);
-
-  const amount = amountInput === ""
-    ? defaultAmount
-    : Number(amountInput);
-
-  if (!Number.isFinite(amount) || amount < 0) {
-    notify("المبلغ غير صحيح");
-    return;
-  }
-
-  let payment = data.payments.find(p =>
-    p.studentId === studentId && p.month === month
-  );
-
-  if (payment) {
-    payment.paid = paid;
-    payment.amount = amount;
-    payment.studentName = student.name;
-  } else {
-    data.payments.push({
-      id: uid(),
-      studentId,
-      studentName: student.name,
-      month,
-      amount,
-      paid
-    });
-  }
-
-  if (paid) {
-    student.debt = Math.max(0, Number(student.debt || 0) - amount);
-  }
-
-  saveData();
-  renderAll();
-  notify(paid ? "تم تسجيل الدفع" : "تم تسجيل الحالة: غير مدفوع");
-}
-
-document.getElementById("markPaidBtn").addEventListener("click", () => {
-  recordPayment(true);
-});
-
-document.getElementById("markUnpaidBtn").addEventListener("click", () => {
-  recordPayment(false);
-});
-
-function deletePayment(id) {
-  if (!confirm("هل تريدين حذف سجل الدفع؟")) return;
-
-  data.payments = data.payments.filter(p => p.id !== id);
-  saveData();
-  renderAll();
-}
-
-function renderPayments() {
-  const tbody = document.getElementById("paymentsTable");
-  const month = document.getElementById("paymentFilterMonth").value;
-  const search = document.getElementById("paymentSearch").value
-    .trim().toLowerCase();
-
-  const payments = data.payments.filter(p => {
-    const student = data.students.find(s => s.id === p.studentId);
-    const name = student ? student.name : (p.studentName || "");
-
-    return (!month || p.month === month) &&
-      name.toLowerCase().includes(search);
-  });
-
-  tbody.innerHTML = payments.map(p => {
-    const student = data.students.find(s => s.id === p.studentId);
-    const name = student ? student.name : (p.studentName || "طالب محذوف");
-    const subject = student
-      ? data.subjects.find(s => s.id === student.subjectId)
-      : null;
-
-    const price = subject
-      ? Number(subject.price || 0)
-      : Number(student?.price || 0);
-
-    return `
-      <tr>
-        <td>${escapeHTML(name)}</td>
-        <td>${escapeHTML(subject ? subject.name : "—")}</td>
-        <td>${price.toFixed(2)}</td>
-        <td>${Number(p.amount || 0).toFixed(2)}</td>
-        <td>
-          <span class="badge ${p.paid ? "paid" : "unpaid"}">
-            ${p.paid ? "مدفوع" : "غير مدفوع"}
-          </span>
-        </td>
-        <td>${Number(student?.debt || 0).toFixed(2)}</td>
-        <td>
-          <button class="danger" onclick="deletePayment('${p.id}')">
-            حذف السجل
-          </button>
-        </td>
-      </tr>
-    `;
-  }).join("") || `
-    <tr><td colspan="7" class="empty">لا توجد سجلات دفع لهذا الشهر</td></tr>
-  `;
-}
-
-document.getElementById("paymentFilterMonth").addEventListener("change", renderPayments);
-document.getElementById("paymentSearch").addEventListener("input", renderPayments);
-
-// ==================== لوحة الإحصائيات ====================
-
-function renderDashboard() {
-  document.getElementById("dashStudents").textContent = data.students.length;
-  document.getElementById("dashTeachers").textContent = data.teachers.length;
-  document.getElementById("dashSubjects").textContent = data.subjects.length;
-  document.getElementById("dashStudentAbsences").textContent =
-    data.studentAbsences.length;
-  document.getElementById("dashTeacherAbsences").textContent =
-    data.teacherAbsences.length;
-
-  const month = currentMonth();
-
-  const monthPayments = data.payments.filter(p =>
-    p.month === month && p.paid
-  );
-
-  const totalPaid = monthPayments.reduce(
-    (sum, p) => sum + Number(p.amount || 0), 0
-  );
-
-  const unpaidCount = data.students.filter(s =>
-    !data.payments.some(p =>
-      p.studentId === s.id && p.month === month && p.paid
-    )
-  ).length;
-
-  document.getElementById("monthSummary").textContent =
-    `الشهر: ${month} | مجموع المبالغ المسجلة كمدفوعة: ${totalPaid.toFixed(2)} | عدد الطلاب الذين لم يسجل دفعهم: ${unpaidCount}`;
-}
-
-// ==================== تحديث كل الواجهات ====================
-
-function renderAll() {
-  renderSubjects();
-  renderStudents();
-  renderTeachers();
-  renderStudentAbsences();
-  renderTeacherAbsences();
-  renderPayments();
-  renderDashboard();
-}
-
-// ==================== تشغيل الموقع ====================
-
-loadLocalData();
-
-// كلمة السر الافتراضية عند إنشاء قاعدة جديدة هي 2005.
-// عند وجود قاعدة Firebase قديمة، تتم إعادة ضبطها مرة واحدة
-// باستعمال passwordResetDone، مع الاحتفاظ بباقي البيانات.
-
-if (!data.passwordResetDone) {
-  data.password = "2005";
-}
-
-saveLocal();
-renderAll();
 startFirebase();
-
 </script>
 </body>
 </html>
-
